@@ -30,7 +30,7 @@ final class CongregationController extends Controller
     {
         $sort = in_array($request->sort, ['full_name', 'member_number', 'joined_at', 'created_at'], true) ? $request->sort : 'created_at';
         $direction = $request->direction === 'asc' ? 'asc' : 'desc';
-        $items = $this->filteredQuery($request)->orderBy($sort, $direction)->paginate(15)->withQueryString();
+        $items = $this->filteredQuery($request)->orderBy($sort, $direction)->paginate(50)->withQueryString();
 
         return view('admin.resources.index', ['title' => 'Data Jemaat', 'routeBase' => 'admin.congregations', 'createPermission' => 'congregations.create', 'exportPermission' => 'congregations.export', 'items' => $items, 'columns' => ['member_number' => 'NIJ', 'name' => 'Nama'], 'rows' => $items->through(fn ($i) => ['id' => $i->id, 'member_number' => $i->member_number, 'name' => $i->full_name, 'profile_photo_url' => $i->profilePhotoUrl()]), 'filters' => [['name' => 'gender', 'label' => 'Gender', 'options' => CongregationGender::options()], ['name' => 'membership_status', 'label' => 'Status', 'options' => CongregationMembershipStatus::options()], ['name' => 'ministry_unit', 'label' => 'Unit Pelayanan', 'options' => MinistryUnit::options()], ['name' => 'age_group', 'label' => 'Kelompok Usia', 'options' => ['youth' => 'Youth (0–35 tahun)']]]]);
     }

@@ -157,12 +157,12 @@ final class CongregationMinistryTest extends TestCase
 
     public function test_ministry_filter_is_preserved_when_changing_pages(): void
     {
-        Congregation::factory()->count(16)->create(['is_serving' => true, 'ministry_unit' => MinistryUnit::Youth]);
+        Congregation::factory()->count(51)->create(['is_serving' => true, 'ministry_unit' => MinistryUnit::Youth]);
         Congregation::factory()->count(2)->create(['is_serving' => true, 'ministry_unit' => MinistryUnit::Usher]);
         $this->actingAs($this->userWithRole('Admin'))->get(route('admin.congregations.index', ['ministry_unit' => 'youth']))
-            ->assertOk()->assertViewHas('items', fn ($items) => $items->total() === 16 && $items->count() === 15 && str_contains($items->nextPageUrl(), 'ministry_unit=youth'));
+            ->assertOk()->assertViewHas('items', fn ($items) => $items->total() === 51 && $items->count() === 50 && str_contains($items->nextPageUrl(), 'ministry_unit=youth'));
         $this->get(route('admin.congregations.index', ['ministry_unit' => 'youth', 'page' => 2]))
-            ->assertOk()->assertViewHas('items', fn ($items) => $items->total() === 16 && $items->count() === 1);
+            ->assertOk()->assertViewHas('items', fn ($items) => $items->total() === 51 && $items->count() === 1);
     }
 
     private function assertFormState(string $html, bool $serving, bool $disabled, ?MinistryUnit $unit = null): void

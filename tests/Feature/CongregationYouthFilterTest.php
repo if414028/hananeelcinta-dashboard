@@ -68,17 +68,17 @@ final class CongregationYouthFilterTest extends TestCase
 
     public function test_youth_is_preserved_on_next_page_and_reset_shows_all_ages(): void
     {
-        Congregation::factory()->count(16)->create(['date_of_birth' => '2000-01-01']);
+        Congregation::factory()->count(51)->create(['date_of_birth' => '2000-01-01']);
         Congregation::factory()->create(['date_of_birth' => '1980-01-01']);
         Congregation::factory()->create(['date_of_birth' => null]);
 
         $firstPage = $this->get(route('admin.congregations.index', ['age_group' => 'youth']))->assertOk()->viewData('items');
-        $this->assertSame(16, $firstPage->total());
-        $this->assertCount(15, $firstPage);
+        $this->assertSame(51, $firstPage->total());
+        $this->assertCount(50, $firstPage);
         $this->assertStringContainsString('age_group=youth', $firstPage->nextPageUrl());
         $this->get($firstPage->nextPageUrl())->assertOk()
-            ->assertViewHas('items', fn ($items) => $items->total() === 16 && $items->count() === 1);
+            ->assertViewHas('items', fn ($items) => $items->total() === 51 && $items->count() === 1);
         $this->get(route('admin.congregations.index'))->assertOk()
-            ->assertViewHas('items', fn ($items) => $items->total() === 18);
+            ->assertViewHas('items', fn ($items) => $items->total() === 53 && $items->count() === 50);
     }
 }
